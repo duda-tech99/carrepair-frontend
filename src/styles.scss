@@ -1,0 +1,206 @@
+@use '@angular/material' as mat;
+
+// ─── Custom Dark Automotive Theme ───────────────────────────────────────────
+$dark-primary: mat.define-palette((
+  50:  #fff3e0, 100: #ffe0b2, 200: #ffcc80, 300: #ffb74d,
+  400: #ffa726, 500: #f97316, 600: #fb8c00, 700: #e65100,
+  800: #bf360c, 900: #8d2000,
+  contrast: (50: #000, 100: #000, 200: #000, 300: #000,
+             400: #000, 500: #000, 600: #fff, 700: #fff, 800: #fff, 900: #fff)
+), 500);
+
+$dark-accent: mat.define-palette(mat.$blue-gray-palette, 200, 100, 400);
+$dark-warn: mat.define-palette(mat.$red-palette);
+
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $dark-primary,
+    accent: $dark-accent,
+    warn: $dark-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"DM Sans", sans-serif',
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($dark-theme);
+
+// ─── CSS Variables ──────────────────────────────────────────────────────────
+:root {
+  --bg-0:        #0a0c12;
+  --bg-1:        #0f1117;
+  --bg-2:        #161922;
+  --bg-3:        #1e2130;
+  --bg-card:     #181c28;
+  --primary:     #f97316;
+  --primary-dim: #c2560e;
+  --primary-glow:rgba(249,115,22,0.18);
+  --accent:      #38bdf8;
+  --success:     #22c55e;
+  --warning:     #eab308;
+  --error:       #ef4444;
+  --text-1:      #f1f5f9;
+  --text-2:      #94a3b8;
+  --text-3:      #64748b;
+  --border:      rgba(255,255,255,0.06);
+  --border-hover:rgba(249,115,22,0.4);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.5);
+  --radius:      10px;
+  --font-display:'Barlow Condensed', sans-serif;
+  --font-body:   'DM Sans', sans-serif;
+}
+
+// ─── Reset & Base ─────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-1);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+// ─── Typography Overrides ────────────────────────────────────────────────
+h1, h2, h3, .page-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+// ─── Material Overrides ───────────────────────────────────────────────────
+.mat-mdc-dialog-surface {
+  background: var(--bg-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--bg-3);
+  --mdc-snackbar-supporting-text-color: var(--text-1);
+  border-radius: var(--radius) !important;
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-row:hover {
+  background: rgba(249,115,22,0.05) !important;
+  cursor: pointer;
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) {
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--border) !important;
+  }
+  &:hover .mdc-notched-outline__leading,
+  &:hover .mdc-notched-outline__notch,
+  &:hover .mdc-notched-outline__trailing {
+    border-color: var(--border-hover) !important;
+  }
+}
+
+.mat-mdc-select-panel {
+  background: var(--bg-3) !important;
+}
+
+.mat-mdc-option:hover {
+  background: var(--primary-glow) !important;
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-dim); }
+
+// ─── Utility Classes ──────────────────────────────────────────────────────
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0;
+
+  span {
+    color: var(--primary);
+  }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: rgba(255,255,255,0.1); }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  &.tag-aberta       { background: rgba(34,197,94,.15); color: #22c55e; }
+  &.tag-em_andamento { background: rgba(59,130,246,.15); color: #60a5fa; }
+  &.tag-aguardando_peca { background: rgba(234,179,8,.15); color: #eab308; }
+  &.tag-finalizada   { background: rgba(249,115,22,.15); color: #f97316; }
+  &.tag-cancelada    { background: rgba(239,68,68,.15); color: #ef4444; }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  color: var(--text-3);
+
+  mat-icon {
+    font-size: 56px;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  p { font-size: 1rem; margin: 0; }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-full { grid-column: 1 / -1; }
+
+.actions-col {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
